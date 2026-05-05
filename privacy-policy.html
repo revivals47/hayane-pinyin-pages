@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayane Pinyin — Privacy Policy</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --text: #14181f;
+    --muted: #5b6478;
+    --rule: #e3e7ee;
+    --accent: #2a4eaa;
+    --code-bg: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #161a22;
+      --text: #e9ecf2;
+      --muted: #99a1b3;
+      --rule: #232838;
+      --accent: #7fa3ff;
+      --code-bg: #1e2330;
+    }
+  }
+  html, body { background: var(--bg); color: var(--text); margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+                       "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+         line-height: 1.65; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  article { background: var(--surface); border-radius: 14px;
+            padding: 32px 32px 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.25rem; margin: 36px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 1.05rem; margin: 22px 0 8px; color: var(--text); }
+  p, li { color: var(--text); }
+  ul { padding-left: 1.2em; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+  code { background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 4px;
+         font-size: 0.92em; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+<article>
+<h1>Hayane Pinyin — Privacy Policy</h1>
+<p class="meta">Last updated: 2026-05-05</p>
+
+<hr>
+
+<h2>English</h2>
+
+<p>Hayane Pinyin is an offline Mandarin pronunciation trainer for iOS and
+Android. This document explains what the app does (and does not do) with
+your data.</p>
+
+<h3>What the app records</h3>
+
+<ul>
+<li><strong>Microphone audio.</strong> Each of the recording-enabled modes —
+Record &amp; Measure, Minimal Pairs, Tone Trainer, and Vowel Quality —
+captures a short audio clip when you tap the record button. The clip stays
+on your device for the duration of the on-device analysis and is then
+discarded; nothing is written to permanent storage.</li>
+
+<li><strong>Practice history.</strong> When the device-side voice-onset-time
+(VOT) analyser produces a result, the app stores a small record (timestamp,
+place of articulation, VOT in milliseconds, status code) so the Progress
+screen can show your improvement over time. Ear Quiz session summaries
+(date, syllable pair, total trials, correct count) are stored in the same
+way. Both stores are capped at 500 rows.</li>
+
+<li><strong>Onboarding flag.</strong> A single boolean
+<code>hasCompletedOnboarding</code> so the 3-page intro doesn't re-appear
+on every launch.</li>
+</ul>
+
+<p>The records above live in iOS <code>UserDefaults</code> / Android Jetpack
+DataStore, which means they exist only inside the app's private sandbox on
+the device.</p>
+
+<h3>What leaves the device</h3>
+
+<p><strong>Nothing.</strong> Hayane Pinyin makes no network calls. There is
+no analytics SDK, no crash-reporting SDK, no advertising SDK, and no
+back-end server. The audio analysis runs entirely on-device in a bundled
+Rust library.</p>
+
+<h3>Third parties</h3>
+
+<p>We do not share, sell, or otherwise transfer any of your data to third
+parties because we do not collect or transmit any data off the device.</p>
+
+<p>The app uses Apple <code>AVSpeechSynthesizer</code> (iOS) and Android
+<code>TextToSpeech</code> (Android) to speak example syllables. Those system
+services are governed by Apple's and Google's respective privacy policies;
+Hayane Pinyin does not transmit anything to them beyond the short syllable
+text it asks them to speak.</p>
+
+<h3>Permissions</h3>
+
+<ul>
+<li><strong>Microphone.</strong> Required for the four recording modes. iOS
+prompts on first use via <code>NSMicrophoneUsageDescription</code>
+("recording your voice for VOT measurement"); Android prompts via the
+standard runtime permission flow. You may revoke it from system settings at
+any time; the recording modes will simply show a permission-denied message.</li>
+</ul>
+
+<p>We request no other privacy-sensitive permissions.</p>
+
+<h3>Data retention and deletion</h3>
+
+<p>The on-device records live until you uninstall the app or, on the
+Progress screen, tap <strong>Replay onboarding</strong> (which resets the
+onboarding flag only — practice history is not erased by that action). To
+erase all stored history at once, uninstall and reinstall the app.</p>
+
+<h3>Children</h3>
+
+<p>Hayane Pinyin is a general-audience educational app and is not directed
+at children under 13. We do not knowingly collect any personal data from
+anyone, regardless of age.</p>
+
+<h3>Contact</h3>
+
+<p>Questions or concerns: <a href="mailto:revivals47@gmail.com">revivals47@gmail.com</a></p>
+
+<hr>
+
+<h2>日本語</h2>
+
+<p>Hayane Pinyin は iOS と Android 向けの中国語発音トレーナーです。本ポリシーは、本アプリがあなたのデータを「どう扱うか／どう扱わないか」を明文化したものです。</p>
+
+<h3>アプリが取り扱う情報</h3>
+
+<ul>
+<li><strong>マイク音声</strong>　Record &amp; Measure、Minimal Pairs、Tone Trainer、Vowel Quality の各録音モードでは、録音ボタンを押している間だけ音声を取得します。取得した音声はデバイス上での解析が終わった瞬間に破棄され、永続化されません。</li>
+
+<li><strong>練習履歴</strong>　VOT 解析結果（タイムスタンプ・調音位置・VOT ms・ステータスコード）と、Ear Quiz の各セッション要約（日付・対比ペア・出題数・正解数）を、Progress 画面に表示するためにデバイス内に保存します。両ストアとも 500 件で上限を打ち切ります。</li>
+
+<li><strong>オンボーディング完了フラグ</strong>　3 ページのイントロを毎回出さないための真偽値（<code>hasCompletedOnboarding</code>）。</li>
+</ul>
+
+<p>これらは iOS <code>UserDefaults</code> / Android Jetpack DataStore に保存され、いずれもデバイス内のアプリ専用サンドボックスにのみ存在します。</p>
+
+<h3>デバイス外への送信</h3>
+
+<p><strong>ありません。</strong> Hayane Pinyin は一切ネットワーク通信を行いません。アナリティクス SDK、クラッシュレポート SDK、広告 SDK、バックエンドサーバ、いずれも非搭載です。音声解析はバンドルした Rust ライブラリでデバイス上のみで完結します。</p>
+
+<h3>第三者への提供</h3>
+
+<p>データを第三者と共有・売却・移転することはありません。そもそも端末外へデータが出ません。</p>
+
+<p>例文音声の読み上げに Apple <code>AVSpeechSynthesizer</code>（iOS）と Android <code>TextToSpeech</code>（Android）を利用します。これらシステム機能の挙動は Apple／Google それぞれのプライバシーポリシーに従います。Hayane Pinyin から渡しているのは「読み上げ対象の短い音節文字列」のみです。</p>
+
+<h3>権限</h3>
+
+<ul>
+<li><strong>マイク</strong>　録音モード 4 種で必須。iOS は初回使用時に <code>NSMicrophoneUsageDescription</code>（「VOT 測定のために音声を録音します」）で確認、Android は標準のランタイム権限フローで確認します。OS の設定からいつでも取り消せます。取り消した場合、録音モードは権限拒否メッセージを表示するだけです。</li>
+</ul>
+
+<p>その他のプライバシーセンシティブな権限は要求しません。</p>
+
+<h3>保存期間とデータ削除</h3>
+
+<p>デバイス内の記録はアプリをアンインストールするまで残ります。Progress 画面の <strong>Replay onboarding</strong> ボタンはオンボーディングフラグのみリセットし、練習履歴は消しません。すべての履歴を消したい場合はアプリをアンインストール → 再インストールしてください。</p>
+
+<h3>子供について</h3>
+
+<p>Hayane Pinyin は一般向け学習アプリであり、13 歳未満を対象としていません。年齢に関わらず、本アプリが個人データを「意図的に」収集することはありません。</p>
+
+<h3>お問い合わせ</h3>
+
+<p>ご質問・ご懸念は <a href="mailto:revivals47@gmail.com">revivals47@gmail.com</a> までご連絡ください。</p>
+
+</article>
+<footer>© 2026 Hayane Pinyin · revivals47@gmail.com</footer>
+</main>
+</body>
+</html>
