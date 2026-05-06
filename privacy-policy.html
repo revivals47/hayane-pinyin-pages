@@ -50,7 +50,7 @@
 <main>
 <article>
 <h1>Hayane Pinyin — Privacy Policy</h1>
-<p class="meta">Last updated: 2026-05-05</p>
+<p class="meta">Last updated: 2026-05-06</p>
 
 <hr>
 
@@ -66,8 +66,20 @@ your data.</p>
 <li><strong>Microphone audio.</strong> Each of the recording-enabled modes —
 Record &amp; Measure, Minimal Pairs, Tone Trainer, and Vowel Quality —
 captures a short audio clip when you tap the record button. The clip stays
-on your device for the duration of the on-device analysis and is then
-discarded; nothing is written to permanent storage.</li>
+on your device for the duration of the analysis and is then discarded;
+nothing is written to permanent storage.</li>
+
+<li><strong>Speech recognition (Tone Trainer only).</strong> The Tone
+Trainer mode passes the captured clip to Apple's
+<code>SFSpeechRecognizer</code> (iOS) or Android's
+<code>SpeechRecognizer</code> (Android) to verify which Mandarin syllable
++ tone you produced. We request on-device recognition where the platform
+supports it for your locale; on devices without an on-device Mandarin
+model, the audio is transmitted to <strong>Apple's</strong> or
+<strong>Google's</strong> speech-recognition servers under their
+respective privacy policies and is <strong>not</strong> stored or used by
+Hayane Pinyin beyond the recognition response. No other modes use speech
+recognition.</li>
 
 <li><strong>Practice history.</strong> When the device-side voice-onset-time
 (VOT) analyser produces a result, the app stores a small record (timestamp,
@@ -87,30 +99,64 @@ the device.</p>
 
 <h3>What leaves the device</h3>
 
-<p><strong>Nothing.</strong> Hayane Pinyin makes no network calls. There is
-no analytics SDK, no crash-reporting SDK, no advertising SDK, and no
-back-end server. The audio analysis runs entirely on-device in a bundled
-Rust library.</p>
+<p><strong>Only the Tone Trainer's recognition audio</strong>, and only on
+devices that lack the on-device Mandarin speech-recognition model. In
+that fallback case the audio is sent to Apple's (iOS) or Google's
+(Android) speech-recognition service for the duration of one request; we
+do not retain it ourselves. On devices that ship the on-device model,
+Tone Trainer recognition runs entirely locally.</p>
+
+<p>All other modes (Record &amp; Measure, Minimal Pairs, Ear Quiz, Vowel
+Quality, Learn Sounds, Progress) make no network calls. The acoustic
+analysis (VOT / formant / F0 contour) runs entirely on-device in a
+bundled Rust library. There is no analytics SDK, no crash-reporting SDK,
+no advertising SDK, and no Hayane Pinyin back-end server.</p>
+
+<p><strong>CSV export (Tone Trainer only).</strong> The Progress screen
+offers an optional CSV export of your tone-attempt history. The export is
+user-initiated (you must tap Export and confirm before any file is
+created), goes through the system share sheet (you choose the
+destination), and contains only the diagnostic fields listed in this
+app's source code under <code>ToneAttemptLog</code>. The audio itself is
+never included. Sharing is your decision; please only share with someone
+you trust.</p>
 
 <h3>Third parties</h3>
 
 <p>We do not share, sell, or otherwise transfer any of your data to third
 parties because we do not collect or transmit any data off the device.</p>
 
-<p>The app uses Apple <code>AVSpeechSynthesizer</code> (iOS) and Android
-<code>TextToSpeech</code> (Android) to speak example syllables. Those system
-services are governed by Apple's and Google's respective privacy policies;
-Hayane Pinyin does not transmit anything to them beyond the short syllable
-text it asks them to speak.</p>
+<p>The app uses these system services from the platform vendor:</p>
+
+<ul>
+<li>Apple <code>AVSpeechSynthesizer</code> (iOS) and Android
+<code>TextToSpeech</code> (Android) to speak example syllables —
+text-only input.</li>
+<li>Apple <code>SFSpeechRecognizer</code> (iOS) and Android
+<code>SpeechRecognizer</code> (Android) for Tone Trainer judgment, as
+described above. On-device by default; server-side fallback only when
+the platform's on-device Mandarin model is unavailable.</li>
+</ul>
+
+<p>These platform services are governed by Apple's and Google's respective
+privacy policies. Hayane Pinyin does not transmit anything to them beyond
+the data described above.</p>
 
 <h3>Permissions</h3>
 
 <ul>
-<li><strong>Microphone.</strong> Required for the four recording modes. iOS
-prompts on first use via <code>NSMicrophoneUsageDescription</code>
-("recording your voice for VOT measurement"); Android prompts via the
-standard runtime permission flow. You may revoke it from system settings at
-any time; the recording modes will simply show a permission-denied message.</li>
+<li><strong>Microphone.</strong> Required for the four recording modes.
+iOS prompts on first use via
+<code>NSMicrophoneUsageDescription</code>; Android prompts via the
+standard runtime permission flow. You may revoke it from system settings
+at any time; the recording modes will show a permission-denied
+message.</li>
+
+<li><strong>Speech recognition (iOS only).</strong> Required for Tone
+Trainer. iOS prompts on first use via
+<code>NSSpeechRecognitionUsageDescription</code>. You may revoke it from
+system settings; Tone Trainer will then fall back to its on-device
+acoustic-only judgment (lower accuracy but fully functional).</li>
 </ul>
 
 <p>We request no other privacy-sensitive permissions.</p>
@@ -141,7 +187,9 @@ anyone, regardless of age.</p>
 <h3>アプリが取り扱う情報</h3>
 
 <ul>
-<li><strong>マイク音声</strong>　Record &amp; Measure、Minimal Pairs、Tone Trainer、Vowel Quality の各録音モードでは、録音ボタンを押している間だけ音声を取得します。取得した音声はデバイス上での解析が終わった瞬間に破棄され、永続化されません。</li>
+<li><strong>マイク音声</strong>　Record &amp; Measure、Minimal Pairs、Tone Trainer、Vowel Quality の各録音モードでは、録音ボタンを押している間だけ音声を取得します。取得した音声は解析が終わった瞬間に破棄され、永続化されません。</li>
+
+<li><strong>音声認識 (Tone Trainer のみ)</strong>　Tone Trainer は録音した短い音声を Apple <code>SFSpeechRecognizer</code> (iOS) / Android <code>SpeechRecognizer</code> (Android) に渡し、どの中国語音節と声調を発音したかを判定します。プラットフォームがあなたの言語のオンデバイスモデルを提供している場合はその上で実行されます。オンデバイスの中国語モデルが無い端末では、音声は <strong>Apple</strong> / <strong>Google</strong> の音声認識サーバーに送信され、それぞれのプライバシーポリシーに従って処理されます。Hayane Pinyin 側は認識結果以外を保持・利用しません。それ以外のモードは音声認識を使用しません。</li>
 
 <li><strong>練習履歴</strong>　VOT 解析結果（タイムスタンプ・調音位置・VOT ms・ステータスコード）と、Ear Quiz の各セッション要約（日付・対比ペア・出題数・正解数）を、Progress 画面に表示するためにデバイス内に保存します。両ストアとも 500 件で上限を打ち切ります。</li>
 
@@ -152,18 +200,31 @@ anyone, regardless of age.</p>
 
 <h3>デバイス外への送信</h3>
 
-<p><strong>ありません。</strong> Hayane Pinyin は一切ネットワーク通信を行いません。アナリティクス SDK、クラッシュレポート SDK、広告 SDK、バックエンドサーバ、いずれも非搭載です。音声解析はバンドルした Rust ライブラリでデバイス上のみで完結します。</p>
+<p><strong>Tone Trainer の認識用音声のみ</strong>、それも端末にオンデバイスの中国語音声認識モデルが入っていない場合に限ります。そのフォールバック時は、当該音声は 1 リクエスト分だけ Apple (iOS) / Google (Android) の音声認識サービスに送信されます。Hayane Pinyin 側は保持しません。オンデバイスモデルが入っている端末では Tone Trainer の認識も完全にローカルで実行されます。</p>
+
+<p>Tone Trainer 以外のモード (Record &amp; Measure / Minimal Pairs / Ear Quiz / Vowel Quality / Learn Sounds / Progress) はネットワーク通信を一切行いません。音響解析 (VOT・フォルマント・F0 contour) はバンドルした Rust ライブラリでデバイス上のみで完結します。アナリティクス SDK、クラッシュレポート SDK、広告 SDK、Hayane Pinyin 独自のバックエンドサーバ、いずれも非搭載です。</p>
+
+<p><strong>CSV エクスポート (Tone Trainer のみ)。</strong>　Progress 画面には、任意で Tone Trainer の試行履歴を CSV エクスポートする機能があります。あなたが明示的にエクスポートボタンをタップし確認しない限りファイルは生成されません。出力後はシステムの共有メニュー経由であなたが共有先を指定します。エクスポートには本アプリのソースコードの <code>ToneAttemptLog</code> に列挙された診断フィールドのみが含まれ、音声そのものは含まれません。共有判断はあなた自身に委ねられます。信頼できる相手とのみ共有してください。</p>
 
 <h3>第三者への提供</h3>
 
 <p>データを第三者と共有・売却・移転することはありません。そもそも端末外へデータが出ません。</p>
 
-<p>例文音声の読み上げに Apple <code>AVSpeechSynthesizer</code>（iOS）と Android <code>TextToSpeech</code>（Android）を利用します。これらシステム機能の挙動は Apple／Google それぞれのプライバシーポリシーに従います。Hayane Pinyin から渡しているのは「読み上げ対象の短い音節文字列」のみです。</p>
+<p>アプリは以下のプラットフォーム標準サービスを利用します:</p>
+
+<ul>
+<li>例文音声の読み上げ用に Apple <code>AVSpeechSynthesizer</code> (iOS) / Android <code>TextToSpeech</code> (Android) — 渡すのは読み上げ対象テキストのみ</li>
+<li>Tone Trainer の判定用に Apple <code>SFSpeechRecognizer</code> (iOS) / Android <code>SpeechRecognizer</code> (Android) — 上記「マイク音声 / 音声認識」項目の通り、デフォルトはオンデバイス、オンデバイスモデル不在時のみサーバー fallback</li>
+</ul>
+
+<p>これらのシステム機能の挙動は Apple／Google それぞれのプライバシーポリシーに従います。Hayane Pinyin が渡すデータは上記に記載した内容のみです。</p>
 
 <h3>権限</h3>
 
 <ul>
-<li><strong>マイク</strong>　録音モード 4 種で必須。iOS は初回使用時に <code>NSMicrophoneUsageDescription</code>（「VOT 測定のために音声を録音します」）で確認、Android は標準のランタイム権限フローで確認します。OS の設定からいつでも取り消せます。取り消した場合、録音モードは権限拒否メッセージを表示するだけです。</li>
+<li><strong>マイク</strong>　録音モード 4 種で必須。iOS は初回使用時に <code>NSMicrophoneUsageDescription</code> で確認、Android は標準のランタイム権限フローで確認します。OS 設定からいつでも取り消せます。取り消した場合、録音モードは権限拒否メッセージを表示するだけです。</li>
+
+<li><strong>音声認識 (iOS のみ)</strong>　Tone Trainer で必須。iOS は初回使用時に <code>NSSpeechRecognitionUsageDescription</code> で確認します。OS 設定から取り消すと Tone Trainer はオンデバイスの音響解析のみによる判定にフォールバックします (精度は下がりますが機能は維持)。</li>
 </ul>
 
 <p>その他のプライバシーセンシティブな権限は要求しません。</p>
